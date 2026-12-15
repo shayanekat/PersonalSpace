@@ -4,16 +4,19 @@
 """
 
 import datetime
+from datetime import date
 from functools import wraps
+import json
+import os
 import os
 
-import werkzeug.security
-from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 from flask import (Flask, redirect, render_template, render_template_string,
-                   request, session, url_for)
+                   request, session, url_for, jsonify)
 import pandas as pd
 import plotly.express as px
+import werkzeug.security
+from werkzeug.utils import secure_filename
 
 load_dotenv()  # Charge les variables du fichier .env
 
@@ -22,6 +25,11 @@ load_dotenv()  # Charge les variables du fichier .env
 app = Flask(__name__)
 app.secret_key = os.getenv('FLASK_SECRET_KEY')
 EDITOR_FOLDER = os.path.join(app.root_path, 'apps', 'editor')
+
+
+GANTT_DATA = os.path.join(
+    app.root_path, 'apps', 'gantt', 'data', 'calendrier.json'
+)
 
 # Mot de passe que tu définis toi-même
 PASSWORD_HASH = os.getenv("PASSWORD_HASH")
@@ -254,6 +262,52 @@ def nidification():
         'nidification.html',
         graph_html=graph_html
     )
+
+# calendrier gantt
+@app.route('/gantt')
+@login_required
+def gantt():
+    return render_template('gantt.html')
+
+# api gantt
+@app.route('/gantt/api', methods=['GET', 'POST'])
+@login_required
+def gantt_api():
+
+    os.makedirs(os.path.dirname(GANTT_DATA), exist_ok=True)
+
+    if request.method == 'GET':
+        if os.path.exists(GANTT_DATA):
+            with open(GANTT_DATA, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+        else:
+            data = {
+                "title": "Mon calendrier",
+                "rows": []
+            }
+
+        return jsonify(data)
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict) or not isinstance(data.get('rows'), list):
+        return jsonify({"error": "Données invalides"}), 400
+
+    # Sauvegarde atomique pour éviter un fichier incomplet
+    temp_path = GANTT_DATA + '.tmp'
+
+    try:
+        with open(temp_path, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+
+        os.replace(temp_path, GANTT_DATA)
+
+    except Exception:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
+        raise
+
+    return jsonify({"success": True})
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -1,0 +1,398 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 20px;
+    background: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.gantt-shell {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.gantt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+#calendar-title {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+    width: 50%;
+}
+
+.year-navigation {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.year-navigation button,
+button {
+    background: #333;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #555;
+}
+
+.gantt-scroll {
+    width: 100%;
+    overflow-x: auto;
+    background: #252525;
+}
+
+.gantt-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(700px, 1fr);
+    min-width: 920px;
+}
+
+.gantt-label-column {
+    background: #252525;
+}
+
+.label-header,
+.month-header {
+    height: 55px;
+    background: #303030;
+    border-bottom: 1px solid #555;
+}
+
+.label-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.month-header {
+    display: grid;
+}
+
+.month {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #444;
+}
+
+.row-label,
+.timeline-row {
+    height: 48px;
+    border-bottom: 5px solid #252525;
+}
+
+.row-label {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    background: #414141;
+}
+
+.timeline-row {
+    position: relative;
+    background-color: #292929;
+    background-image: linear-gradient(
+        to right,
+        #444 1px,
+        transparent 1px
+    );
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.timeline-row.separator {
+    height: 12px;
+    background: #555;
+    border: none;
+}
+
+.timeline-event {
+    position: absolute;
+    top: 4px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 13px;
+    border-radius: 2px;
+    cursor: grab;
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+    touch-action: none;
+}
+
+.timeline-event:active {
+    cursor: grabbing;
+}
+
+.event-handle {
+    position: absolute;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    cursor: ew-resize;
+}
+
+.event-handle.left {
+    left: 0;
+}
+
+.event-handle.right {
+    right: 0;
+}
+
+.today-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: red;
+    border-left: 1px dashed red;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.gantt-controls {
+    margin-top: 15px;
+}
+
+.separator-button {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 14px;
+}
+
+.bottom-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.bottom-controls input {
+    min-width: 0;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+}
+
+.save-button {
+    background: #414141;
+}
+
+#save-status {
+    color: #70ad47;
+    text-align: center;
+    min-height: 18px;
+}
+
+.footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.footer a {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #2d2d2d;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.footer a:hover {
+    background: #444;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .gantt-shell {
+        padding: 12px;
+    }
+
+    .gantt-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #calendar-title {
+        width: 100%;
+    }
+
+    .bottom-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ------------------------------
+   Séparateurs
+------------------------------ */
+
+.row-separator {
+    height: 12px;
+    background: #1b1b1b;
+    border-bottom: 1px solid #666;
+}
+
+.timeline-row.separator {
+    height: 12px;
+    background: #1b1b1b;
+    border-bottom: 1px solid #666;
+    overflow: hidden;
+}
+
+/* ------------------------------
+   Fenêtre modale
+------------------------------ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 15px;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.modal-content label:not(.recurring-option) {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.modal-content input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 22px;
+    background: #121212;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+/* Palette des couleurs */
+
+.color-palette {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.color-choice {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.color-choice:hover {
+    transform: scale(1.1);
+}
+
+.color-choice.selected {
+    border: 3px solid white;
+    outline: 2px solid #888;
+}
+
+/* Événement récurrent */
+
+.recurring-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    cursor: pointer;
+}
+
+.recurring-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #579bd5;
+}
+
+/* Boutons */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.delete-button {
+    margin-right: auto;
+    background: #8b2929;
+}
+
+.delete-button:hover {
+    background: #b53636;
+}
+
+@media (max-width: 450px) {
+    .modal-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .delete-button {
+        margin-right: 0;
+    }
+}

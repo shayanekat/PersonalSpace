@@ -1,3 +1,4 @@
 apps/editor/*.txt
 venv
 __pycache__
+apps/gantt/data/*.json

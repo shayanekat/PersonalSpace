@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calendrier Gantt</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/gantt.css') }}"
+    >
+
+    <link
+        rel="icon"
+        href="{{ url_for('static', filename='favicon.ico') }}"
+        type="image/x-icon"
+    >
+</head>
+
+<body>
+
+<main class="gantt-shell">
+
+    <!-- En-tête du calendrier -->
+    <header class="gantt-header">
+
+        <input
+            type="text"
+            id="calendar-title"
+            placeholder="Titre du calendrier"
+            maxlength="100"
+        >
+
+        <div class="year-navigation">
+
+            <button type="button" id="previous-year">
+                ◀
+            </button>
+
+            <span id="current-year"></span>
+
+            <button type="button" id="next-year">
+                ▶
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Calendrier Gantt -->
+    <div class="gantt-scroll">
+
+        <div class="gantt-layout">
+
+            <!-- Colonne des noms -->
+            <div class="gantt-label-column">
+
+                <div class="label-header">
+                    Lignes
+                </div>
+
+                <div id="row-labels"></div>
+
+            </div>
+
+
+            <!-- Frise chronologique -->
+            <div class="gantt-timeline">
+
+                <div
+                    id="month-header"
+                    class="month-header"
+                ></div>
+
+                <div id="timeline-rows"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Commandes du calendrier -->
+    <section class="gantt-controls">
+
+        <button
+            type="button"
+            id="add-separator"
+            class="separator-button"
+        >
+            Ajouter séparateur
+        </button>
+
+
+        <div class="bottom-controls">
+
+            <input
+                type="text"
+                id="new-row-name"
+                placeholder="Titre de la ligne"
+                maxlength="100"
+            >
+
+            <button type="button" id="add-row">
+                Ajouter ligne
+            </button>
+
+            <button
+                type="button"
+                id="save-calendar"
+                class="save-button"
+            >
+                Sauvegarder
+            </button>
+
+        </div>
+
+        <p id="save-status"></p>
+
+    </section>
+
+
+    <!-- Bouton Dashboard -->
+    <footer class="footer">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+    </footer>
+
+</main>
+
+
+<!-- ==========================================
+     FENÊTRE MODALE DE MODIFICATION D'UN ÉVÉNEMENT
+=========================================== -->
+
+<div id="event-modal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2>Modifier l'événement</h2>
+
+
+        <!-- Texte de l'événement -->
+        <label for="event-title">
+            Texte
+        </label>
+
+        <input
+            type="text"
+            id="event-title"
+            maxlength="100"
+            placeholder="Nom de l'événement"
+        >
+
+
+        <!-- Palette des couleurs -->
+        <label>
+            Couleur
+        </label>
+
+        <div
+            id="color-palette"
+            class="color-palette"
+        ></div>
+
+
+        <!-- Récurrence annuelle -->
+        <label class="recurring-option">
+
+            <input
+                type="checkbox"
+                id="event-recurring"
+            >
+
+            <span>
+                Répéter toutes les années suivantes
+            </span>
+
+        </label>
+
+
+        <!-- Boutons de la fenêtre -->
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                id="delete-event"
+                class="delete-button"
+            >
+                Supprimer
+            </button>
+
+            <button
+                type="button"
+                id="cancel-event"
+            >
+                Annuler
+            </button>
+
+            <button
+                type="button"
+                id="save-event"
+                class="save-button"
+            >
+                Enregistrer
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="{{ url_for('static', filename='js/gantt.js') }}"></script>
+
+</body>
+</html>
